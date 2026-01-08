@@ -1,0 +1,24 @@
+context:
+  version: "1.0.0"
+
+package:
+  name: hello-world
+  version: ${{ version }}
+
+source:
+  git: ..
+  lfs: true
+
+build:
+  number: 0
+  script:
+    - mkdir %PREFIX%\bin
+    - echo "Hello, World!" > %PREFIX%\bin\hello.bat'
+
+tests:
+  - script:
+      - hello.bat
+
+about:
+  summary: A simple hello world package
+  license: MIT
